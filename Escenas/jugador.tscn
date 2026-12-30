@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://bra1s26ogmfqk"]
+
+[ext_resource type="Script" uid="uid://bqpnojmq826pd" path="res://scripts/jugador.gd" id="1_83bx5"]
+[ext_resource type="Texture2D" uid="uid://brjrfwsxoy4fc" path="res://imagenes/idle/sprite_01_JGDR.png" id="2_mb0pc"]
+[ext_resource type="Texture2D" uid="uid://dvlb13ryw6qx0" path="res://imagenes/caminar/Caminar_1.png" id="2_pjyyr"]
+[ext_resource type="Texture2D" uid="uid://bt78ma64ovqfw" path="res://imagenes/caminar/Caminar_2.png" id="3_fnc7j"]
+[ext_resource type="Texture2D" uid="uid://dx6j7u8dxdpxk" path="res://imagenes/idle/sprite_02_JGDR.png" id="3_wkbbf"]
+[ext_resource type="Texture2D" uid="uid://c3kjhx5t13pc2" path="res://imagenes/caminar/Caminar_3.png" id="4_lkbdx"]
+[ext_resource type="Texture2D" uid="uid://cvhn04wjdkv61" path="res://imagenes/idle/sprite_03_JGDR.png" id="4_u4ymj"]
+[ext_resource type="Texture2D" uid="uid://ckxrb1undyirp" path="res://imagenes/idle/sprite_04_JGDR.png" id="5_3doo3"]
+[ext_resource type="Texture2D" uid="uid://dmbwjxpiwonu6" path="res://imagenes/caminar/caminar_4.png" id="5_tg0k3"]
+[ext_resource type="Texture2D" uid="uid://cffpxbjw44gvx" path="res://imagenes/idle/sprite_05_JGDR.png" id="6_pjyyr"]
+[ext_resource type="Texture2D" uid="uid://bu54iw4wvs5wm" path="res://imagenes/idle/sprite_06_JGDR.png" id="7_fnc7j"]
+[ext_resource type="Texture2D" uid="uid://0simt5t5561e" path="res://imagenes/idle/sprite_07_JGDR.png" id="8_lkbdx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wxucn"]
+size = Vector2(30, 56)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1w5yb"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pjyyr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_fnc7j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_lkbdx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_tg0k3")
+}],
+"loop": true,
+"name": &"caminar",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.2,
+"texture": ExtResource("3_wkbbf")
+}, {
+"duration": 1.4,
+"texture": ExtResource("2_mb0pc")
+}, {
+"duration": 0.8,
+"texture": ExtResource("4_u4ymj")
+}, {
+"duration": 0.8,
+"texture": ExtResource("5_3doo3")
+}, {
+"duration": 0.7,
+"texture": ExtResource("6_pjyyr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_fnc7j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_lkbdx")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1w5yb"]
+size = Vector2(64, 62)
+
+[node name="Jugador" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 2
+script = ExtResource("1_83bx5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("RectangleShape2D_wxucn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.15, 1.15)
+sprite_frames = SubResource("SpriteFrames_1w5yb")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="ZonaAtaque" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaAtaque"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_1w5yb")
+
+[connection signal="body_entered" from="ZonaAtaque" to="." method="_on_zona_ataque_body_entered"]

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bpwe2i4el0kux"]
+
+[ext_resource type="Script" uid="uid://cr3nk3db3r5vo" path="res://scripts/enemigo.gd" id="1_x0nhg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1w5yb"]
+size = Vector2(34, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zona_dano"]
+size = Vector2(44, 66)
+
+[node name="enemigo" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 2
+script = ExtResource("1_x0nhg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1w5yb")
+
+[node name="ZonaDaño" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaDaño"]
+shape = SubResource("RectangleShape2D_zona_dano")
+
+[connection signal="body_entered" from="ZonaDaño" to="." method="_on_zona_daño_body_entered"]

@@ -1,0 +1,338 @@
+[gd_scene format=3 uid="uid://menu4slr01main"]
+
+[ext_resource type="Script" path="res://scripts/menu_principal.gd" id="1_menu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.14, 0.05, 0.08, 0.90)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 2
+border_width_bottom = 1
+border_color = Color(0.88, 0.22, 0.28, 0.95)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.32, 0.08, 0.12, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.0, 0.78, 0.30, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[node name="MenuPrincipal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="FondoColor" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.02, 0.04, 1)
+
+[node name="FondoMenu" type="TextureRect" parent="."]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand_mode = 1
+stretch_mode = 6
+
+[node name="VeloOscuro" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.01, 0.04, 0.42)
+
+[node name="PanelTitulo" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 74.0
+offset_right = 760.0
+offset_bottom = 200.0
+theme_override_constants/separation = 8
+
+[node name="Titulo" type="Label" parent="PanelTitulo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.92, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.55, 0.05, 0.10, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 54
+text = "STICKMAN LEGACY"
+
+[node name="Subtitulo" type="Label" parent="PanelTitulo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.22, 0.28, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 38
+text = "REVENGE"
+
+[node name="Lema" type="Label" parent="PanelTitulo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.42, 0.95)
+theme_override_font_sizes/font_size = 16
+text = "La venganza de Angust  ·  Recupera la Espada Lux"
+
+[node name="PanelPrincipal" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 264.0
+offset_right = 418.0
+offset_bottom = 626.0
+theme_override_constants/separation = 12
+
+[node name="BtnJugar" type="Button" parent="PanelPrincipal"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "JUGAR (HISTORIA)"
+
+[node name="BtnTutorial" type="Button" parent="PanelPrincipal"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "TUTORIAL (APRENDER CONTROLES)"
+
+[node name="BtnJefes" type="Button" parent="PanelPrincipal"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "SELECCIÓN DE JEFE"
+
+[node name="BtnHorda" type="Button" parent="PanelPrincipal"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "MODO CÁLCULO / HORDA"
+
+[node name="BtnControles" type="Button" parent="PanelPrincipal"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "CONTROLES Y CÁLCULO"
+
+[node name="BtnSalir" type="Button" parent="PanelPrincipal"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "SALIR"
+
+[node name="BtnSonido" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1096.0
+offset_top = 26.0
+offset_right = 1252.0
+offset_bottom = 60.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "SONIDO: ON"
+
+[node name="LabelMejor" type="Label" parent="."]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 640.0
+offset_right = 460.0
+offset_bottom = 670.0
+theme_override_colors/font_color = Color(0.95, 0.85, 0.45, 0.9)
+theme_override_font_sizes/font_size = 16
+text = "Mejor puntaje: 0"
+
+[node name="LabelCreditos" type="Label" parent="."]
+layout_mode = 0
+offset_left = 760.0
+offset_top = 668.0
+offset_right = 1252.0
+offset_bottom = 696.0
+theme_override_colors/font_color = Color(0.80, 0.80, 0.86, 0.78)
+theme_override_font_sizes/font_size = 12
+text = "CUN · Cálculo Diferencial · Zora, Pardo, Garzón, Fernández"
+horizontal_alignment = 2
+
+[node name="OverlayPrologo" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.01, 0.04, 0.92)
+
+[node name="VBox" type="VBoxContainer" parent="OverlayPrologo"]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 150.0
+offset_right = 1060.0
+offset_bottom = 570.0
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="Titulo" type="Label" parent="OverlayPrologo/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.30, 1)
+theme_override_font_sizes/font_size = 38
+text = "PRÓLOGO — EL LEGADO DE ANGUST"
+horizontal_alignment = 1
+
+[node name="TextoPrologo" type="Label" parent="OverlayPrologo/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "..."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Botones" type="HBoxContainer" parent="OverlayPrologo/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="BtnIniciarHistoria" type="Button" parent="OverlayPrologo/VBox/Botones"]
+custom_minimum_size = Vector2(240, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "COMENZAR AVENTURA"
+
+[node name="BtnVolver" type="Button" parent="OverlayPrologo/VBox/Botones"]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "VOLVER"
+
+[node name="OverlayJefes" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.02, 0.05, 0.93)
+
+[node name="VBox" type="VBoxContainer" parent="OverlayJefes"]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 110.0
+offset_right = 1040.0
+offset_bottom = 610.0
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Titulo" type="Label" parent="OverlayJefes/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.84, 0.35, 1)
+theme_override_font_sizes/font_size = 34
+text = "SELECCIONA TU ENFRENTAMIENTO"
+horizontal_alignment = 1
+
+[node name="GridJefes" type="GridContainer" parent="OverlayJefes/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 20
+columns = 2
+
+[node name="BtnVolverJefes" type="Button" parent="OverlayJefes/VBox"]
+custom_minimum_size = Vector2(200, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "VOLVER"
+
+[node name="OverlayControles" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.02, 0.05, 0.94)
+
+[node name="VBox" type="VBoxContainer" parent="OverlayControles"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 100.0
+offset_right = 1080.0
+offset_bottom = 630.0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Titulo" type="Label" parent="OverlayControles/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.30, 1)
+theme_override_font_sizes/font_size = 34
+text = "CONTROLES Y FÓRMULAS DE CÁLCULO"
+horizontal_alignment = 1
+
+[node name="TextoControles" type="Label" parent="OverlayControles/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Moverse: A / D  o  Flechas Izquierda / Derecha
+Saltar: Espacio  o  W  o  Flecha Arriba
+Dash (Esquiva): Shift  o  L  (15 Energía, invulnerabilidad breve)
+Parry (Bloqueo / Reflejar proyectiles): C  o  K
+Atacar (Combo de 3 golpes): Clic Izquierdo  o  J
+Habilidad Especial (Haz de Lux): Clic Derecho  o  Q  (50 Energía)
+Curarse (Botella Amarilla, recarga logística): E
+Pausa: Esc"
+horizontal_alignment = 1
+
+[node name="SubCalc" type="Label" parent="OverlayControles/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.88, 1.0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Modelos de Cálculo Diferencial integrados:"
+horizontal_alignment = 1
+
+[node name="TextoCalculo" type="Label" parent="OverlayControles/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.94, 1.0, 1)
+theme_override_font_sizes/font_size = 16
+text = "..."
+horizontal_alignment = 1
+
+[node name="BtnVolverCtrl" type="Button" parent="OverlayControles/VBox"]
+custom_minimum_size = Vector2(200, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "VOLVER"
+
+[connection signal="pressed" from="PanelPrincipal/BtnJugar" to="." method="_on_btn_jugar_pressed"]
+[connection signal="pressed" from="PanelPrincipal/BtnTutorial" to="." method="_on_btn_tutorial_pressed"]
+[connection signal="pressed" from="PanelPrincipal/BtnJefes" to="." method="_on_btn_jefes_pressed"]
+[connection signal="pressed" from="PanelPrincipal/BtnHorda" to="." method="_on_btn_horda_pressed"]
+[connection signal="pressed" from="PanelPrincipal/BtnControles" to="." method="_on_btn_controles_pressed"]
+[connection signal="pressed" from="PanelPrincipal/BtnSalir" to="." method="_on_btn_salir_pressed"]
+[connection signal="pressed" from="BtnSonido" to="." method="_on_btn_sonido_pressed"]
+[connection signal="pressed" from="OverlayPrologo/VBox/Botones/BtnIniciarHistoria" to="." method="_on_btn_iniciar_historia_pressed"]
+[connection signal="pressed" from="OverlayPrologo/VBox/Botones/BtnVolver" to="." method="_on_btn_cerrar_overlays_pressed"]
+[connection signal="pressed" from="OverlayJefes/VBox/BtnVolverJefes" to="." method="_on_btn_cerrar_overlays_pressed"]
+[connection signal="pressed" from="OverlayControles/VBox/BtnVolverCtrl" to="." method="_on_btn_cerrar_overlays_pressed"]

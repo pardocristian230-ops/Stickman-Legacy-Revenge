@@ -1,0 +1,275 @@
+[gd_scene format=3 uid="uid://nivplat4slr01"]
+
+[ext_resource type="Script" path="res://scripts/nivel_plataforma.gd" id="1_np"]
+[ext_resource type="PackedScene" uid="uid://bra1s26ogmfqk" path="res://Escenas/jugador.tscn" id="2_jugador"]
+[ext_resource type="Texture2D" uid="uid://dihuhu2eydrge" path="res://imagenes/objetos/botella_amarilla.png" id="3_botella"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
+size = Vector2(3600, 180)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.08, 0.08, 0.11, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp"]
+bg_color = Color(0.86, 0.16, 0.22, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_en"]
+bg_color = Color(0.18, 0.68, 0.96, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pot"]
+bg_color = Color(0.95, 0.78, 0.20, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tut"]
+bg_color = Color(0.05, 0.04, 0.09, 0.86)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.62, 0.75, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[node name="NivelPlataforma" type="Node2D"]
+script = ExtResource("1_np")
+
+[node name="FondoColor" type="ColorRect" parent="."]
+z_index = -25
+offset_right = 3600.0
+offset_bottom = 720.0
+color = Color(0.05, 0.03, 0.07, 1)
+
+[node name="Suelo" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Suelo"]
+position = Vector2(1400, 710)
+shape = SubResource("RectangleShape2D_suelo")
+
+[node name="Jugador" parent="." instance=ExtResource("2_jugador")]
+position = Vector2(140, 580)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="Interfaz" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="PanelJugador" type="Control" parent="Interfaz"]
+offset_left = 22.0
+offset_top = 18.0
+offset_right = 320.0
+offset_bottom = 120.0
+
+[node name="BarraVida" type="ProgressBar" parent="Interfaz/PanelJugador"]
+offset_right = 260.0
+offset_bottom = 22.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp")
+max_value = 1000.0
+value = 1000.0
+show_percentage = false
+
+[node name="LabelVida" type="Label" parent="Interfaz/PanelJugador"]
+offset_left = 8.0
+offset_top = 1.0
+offset_right = 252.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 13
+text = "HP  1000 / 1000"
+
+[node name="BarraEnergia" type="ProgressBar" parent="Interfaz/PanelJugador"]
+offset_top = 27.0
+offset_right = 210.0
+offset_bottom = 44.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_en")
+max_value = 200.0
+value = 200.0
+show_percentage = false
+
+[node name="IconoBotella" type="TextureRect" parent="Interfaz/PanelJugador"]
+offset_top = 50.0
+offset_right = 28.0
+offset_bottom = 78.0
+texture = ExtResource("3_botella")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelBotellas" type="Label" parent="Interfaz/PanelJugador"]
+offset_left = 32.0
+offset_top = 51.0
+offset_right = 76.0
+offset_bottom = 76.0
+theme_override_colors/font_color = Color(1, 0.88, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+text = "x1"
+
+[node name="BarraCargaBotella" type="ProgressBar" parent="Interfaz/PanelJugador"]
+offset_left = 74.0
+offset_top = 59.0
+offset_right = 184.0
+offset_bottom = 69.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_pot")
+show_percentage = false
+
+[node name="LabelPuntaje" type="Label" parent="Interfaz/PanelJugador"]
+offset_top = 82.0
+offset_right = 260.0
+offset_bottom = 104.0
+theme_override_font_sizes/font_size = 14
+text = "Puntaje: 0"
+
+[node name="LabelTitulo" type="Label" parent="Interfaz"]
+offset_left = 330.0
+offset_top = 16.0
+offset_right = 1060.0
+offset_bottom = 46.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "NIVEL 1"
+horizontal_alignment = 1
+
+[node name="LabelObjetivo" type="Label" parent="Interfaz"]
+offset_left = 330.0
+offset_top = 44.0
+offset_right = 1060.0
+offset_bottom = 68.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = "Avanza hasta el portal →"
+horizontal_alignment = 1
+
+[node name="PanelTutorial" type="PanelContainer" parent="Interfaz"]
+visible = false
+offset_left = 22.0
+offset_top = 132.0
+offset_right = 340.0
+offset_bottom = 320.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tut")
+
+[node name="LabelTutorial" type="Label" parent="Interfaz/PanelTutorial"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Controles..."
+
+[node name="BtnSaltarTutorial" type="Button" parent="Interfaz"]
+visible = false
+offset_left = 1084.0
+offset_top = 62.0
+offset_right = 1254.0
+offset_bottom = 96.0
+text = "SALTAR TUTORIAL →"
+
+[node name="BtnPausa" type="Button" parent="Interfaz"]
+offset_left = 1148.0
+offset_top = 20.0
+offset_right = 1254.0
+offset_bottom = 54.0
+text = "II PAUSA"
+
+[node name="OverlayPausa" type="ColorRect" parent="Interfaz"]
+visible = false
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.02, 0.02, 0.04, 0.78)
+
+[node name="VBox" type="VBoxContainer" parent="Interfaz/OverlayPausa"]
+offset_left = 480.0
+offset_top = 220.0
+offset_right = 800.0
+offset_bottom = 480.0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Titulo" type="Label" parent="Interfaz/OverlayPausa/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "PAUSA"
+horizontal_alignment = 1
+
+[node name="BtnReanudar" type="Button" parent="Interfaz/OverlayPausa/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "REANUDAR"
+
+[node name="BtnReiniciar" type="Button" parent="Interfaz/OverlayPausa/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "REINICIAR NIVEL"
+
+[node name="BtnMenu" type="Button" parent="Interfaz/OverlayPausa/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "MENÚ PRINCIPAL"
+
+[node name="OverlayDerrota" type="ColorRect" parent="Interfaz"]
+visible = false
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.08, 0.01, 0.02, 0.86)
+
+[node name="VBox" type="VBoxContainer" parent="Interfaz/OverlayDerrota"]
+offset_left = 260.0
+offset_top = 220.0
+offset_right = 1020.0
+offset_bottom = 480.0
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="LabelTitulo" type="Label" parent="Interfaz/OverlayDerrota/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.2, 0.25, 1)
+theme_override_font_sizes/font_size = 44
+text = "HAS CAÍDO"
+horizontal_alignment = 1
+
+[node name="Botones" type="HBoxContainer" parent="Interfaz/OverlayDerrota/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="BtnReintentar" type="Button" parent="Interfaz/OverlayDerrota/VBox/Botones"]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "REINTENTAR"
+
+[node name="BtnMenu" type="Button" parent="Interfaz/OverlayDerrota/VBox/Botones"]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "MENÚ PRINCIPAL"
+
+[connection signal="pressed" from="Interfaz/BtnSaltarTutorial" to="." method="_on_btn_saltar_tutorial_pressed"]
+[connection signal="pressed" from="Interfaz/BtnPausa" to="." method="_alternar_pausa"]
+[connection signal="pressed" from="Interfaz/OverlayPausa/VBox/BtnReanudar" to="." method="_alternar_pausa"]
+[connection signal="pressed" from="Interfaz/OverlayPausa/VBox/BtnReiniciar" to="." method="_on_btn_reintentar_pressed"]
+[connection signal="pressed" from="Interfaz/OverlayPausa/VBox/BtnMenu" to="." method="_on_btn_menu_pressed"]
+[connection signal="pressed" from="Interfaz/OverlayDerrota/VBox/Botones/BtnReintentar" to="." method="_on_btn_reintentar_pressed"]
+[connection signal="pressed" from="Interfaz/OverlayDerrota/VBox/Botones/BtnMenu" to="." method="_on_btn_menu_pressed"]

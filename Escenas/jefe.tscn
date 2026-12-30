@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c8jefe4slr01a"]
+
+[ext_resource type="Script" path="res://scripts/jefe.gd" id="1_jefe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jefe_col"]
+size = Vector2(48, 86)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jefe_dano"]
+size = Vector2(58, 90)
+
+[node name="Jefe" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 2
+script = ExtResource("1_jefe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_jefe_col")
+
+[node name="ZonaDaño" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaDaño"]
+shape = SubResource("RectangleShape2D_jefe_dano")
